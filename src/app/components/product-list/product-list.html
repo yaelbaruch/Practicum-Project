@@ -1,0 +1,25 @@
+<div class="container">
+  <h2>רשימת מוצרים</h2>
+  <input type="text" [ngModel]="searchText()" (ngModelChange)="searchText.set($event)" placeholder="חפש מוצר...">
+  <button [routerLink]="['/edit/0']">הוספה +</button>
+
+  <table>
+    <tr>
+      <th>שם</th>
+      <th>מחיר</th>
+      <th>קטגוריה</th>
+      <th>פעולות</th>
+    </tr>
+    @for (p of filteredProducts(); track p.Id) {
+      <tr>
+        <td>{{p.Name}}</td>
+        <td>{{p.Price}} ₪</td>
+        <td>{{p.CategoryName}}</td>
+        <td>
+          <button [routerLink]="['/details', p.Id]">צפייה</button>
+          <button [routerLink]="['/edit', p.Id]">עריכה</button>
+        </td>
+      </tr>
+    }
+  </table>
+</div>

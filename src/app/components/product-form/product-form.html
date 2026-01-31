@@ -1,0 +1,46 @@
+<div class="form-card">
+  <h2>{{ isEditMode() ? 'עריכת מוצר' : 'הוספת מוצר חדש' }}</h2>
+
+  <form [formGroup]="productForm" (ngSubmit)="save()">
+    
+    <label>שם המוצר:</label>
+    <input type="text" formControlName="Name" placeholder="הכנס שם מוצר">
+
+    <label>תיאור:</label>
+    <textarea formControlName="Description" placeholder="תיאור קצר..."></textarea>
+
+    <label>מחיר:</label>
+    <input type="number" formControlName="Price">
+
+    <label>קטגוריה:</label>
+    <select formControlName="CategoryId">
+      <option value="">בחר קטגוריה</option>
+      @for (cat of categories(); track cat.CategoryId) {
+        <option [value]="cat.CategoryId">{{ cat.CategoryName }}</option>
+      }
+    </select>
+
+    <label>ספק:</label>
+    <select formControlName="SupplierId">
+      <option value="">בחר ספק</option>
+      @for (sup of suppliers(); track sup.SupplierId) {
+        <option [value]="sup.SupplierId">{{ sup.SupplierName }}</option>
+      }
+    </select>
+
+    <label>תמונה:</label>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*">
+    
+    @if (imagePreview()) {
+      <div class="preview-container">
+        <img [src]="imagePreview()" style="max-width: 150px; border-radius: 8px; margin-top: 10px;">
+      </div>
+    }
+
+    <div class="actions" style="margin-top: 20px;">
+      <button type="submit" [disabled]="productForm.invalid" class="btn-save">שמור מוצר</button>
+      <button type="button" class="btn-cancel" (click)="router.navigate(['/'])">ביטול</button>
+    </div>
+
+  </form>
+</div>

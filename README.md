@@ -1,59 +1,57 @@
-# Project
+# 🏋️‍♂️ פרויקט פרקטיקום: Fitness Store Inventory Management
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+##  1. מה הנושא שבחרנו
+בחרנו ליצור אתר לניהול מלאי המוצרים בחנות של אביזרים ומוצרי כושר. המערכת מאפשרת שליטה מלאה על קטלוג המוצרים, מעקב אחרי ספקים וחלוקה לקטגוריות מקצועיות בצורה יעילה ומסודרת.
 
-## Development server
+---
 
-To start a local development server, run:
+##  2. תיאור הטבלאות והקשרים
+המערכת מבוססת על מסד נתונים בשם `FitnessStoreDB` במבנה הבא:
 
-```bash
-ng serve
-```
+* **Products (טבלה ראשית):** מכילה את כל נתוני המוצרים (שם, תיאור, מחיר, תמונה).
+    * **🔗 קשרים:** הטבלה מקושרת לטבלאות הספקים והקטגוריות באמצעות מפתחות זרים (`CategoryId`, `SupplierId`).
+* **Suppliers:** טבלה המרכזת את הנתונים על ספקי החנות.
+* **Categories:** טבלה המגדירה את סוג המוצר (לדוגמה: אביזרים, מכשירי כושר וכו').
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+##  3. רשימת ה-Stored Procedures
+הפעולות מול בסיס הנתונים מבוצעות בשרת דרך הפרוצדורות הבאות (הפרוצדורות הותאמו למנוע איפוס נתונים בעת עריכה):
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| שם הפרוצדורה | תיאור פעולה |
+| :--- | :--- |
+| `sp_Products_Create` | הוספת מוצר חדש לטבלת Products. |
+| `sp_Products_GetAll` | שליפת כל המוצרים כולל שמות ומזהי קטגוריה/ספק. |
+| `sp_Products_GetById` | שליפת מוצר ספציפי לפי מזהה (`Id`) לצורך עריכה. |
+| `sp_Products_Update` | **עדכון חכם:** מעדכן פרטים ושומר על קטגוריה/ספק קיימים אם לא נבחרו חדשים. |
+| `sp_Products_Delete` | מחיקת מוצר מהטבלה לפי מזהה (`Id`). |
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+##  4. הוראות הרצה (Setup)
 
-```bash
-ng generate --help
-```
+###  צד שרת (Backend)
+1. פתיחת הפרויקט ב-**Visual Studio**.
+2. הרצת ה-API בשפת `#C`.
+3. השרת ירוץ בכתובת: `https://localhost:7020`
 
-## Building
+###  צד לקוח (Frontend)
+1. פתיחת תיקיית הפרויקט ב-**VS Code**.
+2. הרצת ממשק המשתמש (UI).
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+##  דרכים להוספת ועדכון מוצרים
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### א. דרך ממשק המשתמש (UI)
+ניתן להוסיף ולערוך מוצרים ישירות דרך דף ניהול המלאי. 
+**תיקון באגים:** דף העריכה טוען אוטומטית את הקטגוריה והספק הנוכחיים ומגן על הנתונים מאיפוס מקרי בעת השמירה.
 
-## Running unit tests
+### ב. דרך API (באמצעות Postman)
+ניתן לבצע פעולות על ידי שליחת בקשות `POST` / `PUT` עם הפרמטרים הבאים:
+`Id`, `Name`, `Description`, `Price`, `CategoryId`, `SupplierId`, `ProductImage`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**🖼️ המרת תמונה ל-Base64:**
+כדי לשלוח תמונה דרך ה-Postman, יש להפוך אותה למחרוזת טקסט ב-**PowerShell**:
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("נתיב_הקובץ_שלכם"))
